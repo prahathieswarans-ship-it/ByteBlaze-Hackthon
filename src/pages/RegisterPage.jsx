@@ -1,8 +1,8 @@
 // src/pages/RegisterPage.jsx
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { IconBlood, IconGoogle } from "../components/Icons";
-import { signUpBloodBank, signInWithGoogle } from "../lib/api";
+import { IconBlood } from "../components/Icons";
+import { signUpBloodBank } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 
 export default function RegisterPage() {
@@ -220,35 +220,6 @@ export default function RegisterPage() {
               {saving ? "Registering…" : "Register Blood Bank"}
             </button>
           </form>
-
-          <div style={{ marginTop: 24, marginBottom: 24, textAlign: "center", position: "relative" }}>
-            <hr style={{ border: "none", borderTop: "1px solid #E2DCD0", margin: 0 }} />
-            <span style={{ 
-              position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", 
-              background: "#FFFFFF", padding: "0 12px", fontSize: 12, color: "#6E7880" 
-            }}>
-              OR
-            </span>
-          </div>
-
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={async () => {
-              try {
-                setSaving(true);
-                await signInWithGoogle();
-              } catch (err) {
-                setError("Google sign in failed: " + err.message);
-                setSaving(false);
-              }
-            }}
-            disabled={saving}
-            style={{ width: "100%", justifyContent: "center", padding: "12px 18px" }}
-          >
-            <IconGoogle size={16} />
-            Sign in with Google
-          </button>
         </div>
 
         <p style={{ marginTop: 24, textAlign: "center", fontSize: 13, color: "#6E7880" }}>
